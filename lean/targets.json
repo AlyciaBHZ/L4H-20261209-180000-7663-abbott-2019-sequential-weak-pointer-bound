@@ -24,6 +24,30 @@
           "value": "两个投影时，$-1/8$ 是可达到的下界。这一猜想问同一下界是否也适用于更长序列的指针位置乘积期望值。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton recursion stops at the only projector, so its normalized mean is nonnegative. For two measurements the original conclusion can be attained at equality. Zero and identity projections, repetitions and noncommuting sequences are allowed.",
+        "correspondence": {
+          "conclusion": "The positive proposition is −1/8 ≤ M for every admissible tuple. The known answer is the negation of this proposition, as expressed by the fixed upstream result.",
+          "correspondence": "Lean n = length − 1. A 0 takes the first measurement and the succ map is the tail. Under ρ = ψψ* the trace is the same real expectation. Its linear dependence on ρ gives the equivalence with the universal mixed-state bound.",
+          "definitions": "Use each orthogonal projection as a self-adjoint idempotent matrix, recurse through the given order by anticommutators, and evaluate the resulting operator in the unit state with the reciprocal power-of-two normalization.",
+          "hypotheses": "The setting is a nonempty sequence of projection measurements on an arbitrary finite-dimensional complex system, evaluated at a normalized initial state in the weak limit without post-selection.",
+          "reviewer": "site-review-2koWW8SbIdDLOXydIwQDu00YERtvauyLZXcvk7VGxvc",
+          "scope": "The frozen claim covers arbitrary ranks and sequence lengths. Eq. (15) and Appendix C settle length two in the source version. The five other questions or research directions on p. 6 concern separate propositions.",
+          "source_statement": "ArXiv:1805.09364v3, §4, p. 5, right column after Eq. (26), conjectures that the mean product of pointer positions for a sequence of projection observables never falls below −1/8. Appendix B, Eq. (A42), p. 14, supplies the general expression."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the recursive matrix operator and pointer mean locally. The mathematical correspondence uses Eq. (A42) and trace linearity. Solution.lean imports the separate pinned TrureTuring declaration.",
+        "domains": "Lean uses all natural-number matrix dimensions, complex entries and an ordered function on Fin (n + 1). The unit-vector hypothesis makes the zero-dimensional case vacuous.",
+        "evidence": {
+          "audit_sha256": "0badf1292a7dfd29273f905a22514c568d559aa1be2b475d77aeadeefdba0463",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3366555c6633c4cc910548be04fb312c0d1ab719b762b8bf9801a5810e5c981"
+        },
+        "nonvacuity": "In every positive dimension, an identity family and a standard basis vector satisfy the assumptions. The boundary and violating instances also occur with nontrivial projection families.",
+        "preparer": "site-publication-6c721c1b44e96ec030ec1f733fca034619a61257",
+        "reviewer": "site-review-2koWW8SbIdDLOXydIwQDu00YERtvauyLZXcvk7VGxvc",
+        "source_sha256": "c402c0bef1310b98ba8a509ed74383f9ec55cb3117e36d96dd248fd591f82d1c",
+        "target_digest": "02c6ade65baf0f6c236daeb2f08115bd93e973005799257f83a34b3eee8aa20f"
+      },
       "source": {
         "authors": [
           "Alastair A. Abbott",
@@ -38,7 +62,7 @@
         "revision": "6c721c1b44e96ec030ec1f733fca034619a61257",
         "sha256": "c402c0bef1310b98ba8a509ed74383f9ec55cb3117e36d96dd248fd591f82d1c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "02c6ade65baf0f6c236daeb2f08115bd93e973005799257f83a34b3eee8aa20f"
     }
   }

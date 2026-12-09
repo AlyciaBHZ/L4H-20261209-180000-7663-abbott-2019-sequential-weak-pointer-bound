@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d,n\\ge 1$ be integers. Let $P_1,\\ldots,P_n$ be orthogonal projections on $\\mathbb C^d$",
+      "id": "finite-dimension-and-sequence",
+      "lean_fragment": "∀ (d n : ℕ) (A : Fin (n + 1) → Matrix (Fin d) (Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each projection satisfies $P_j^2=P_j=P_j^*$ and may have any rank.",
+      "id": "projection-hypothesis",
+      "lean_fragment": "(∀ i, IsStarProjection (A i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial pure state satisfies $\\langle\\psi,\\psi\\rangle=1$.",
+      "id": "unit-initial-state",
+      "lean_fragment": "∀ ψ : Fin d → ℂ, star ψ ⬝ᵥ ψ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_n=P_n,\\qquad T_j=P_jT_{j+1}+T_{j+1}P_j\\quad (1\\le j<n)",
+      "id": "ordered-anticommutator",
+      "lean_fragment": "  | 0, A => A 0\n  | n + 1, A =>\n    A 0 * abbottSequentialNestedAnti n (fun i => A i.succ) +\n      abbottSequentialNestedAnti n (fun i => A i.succ) * A 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_n=2^{-(n-1)}\\operatorname{Re}\\langle\\psi,T_1\\psi\\rangle.",
+      "id": "normalized-pointer-mean",
+      "lean_fragment": "(2 ^ n : ℝ)⁻¹ * (star ψ ⬝ᵥ (abbottSequentialNestedAnti n A *ᵥ ψ)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $M_n\\ge -\\tfrac18$ for every such dimension, sequence length, sequence of projections and initial state?",
+      "id": "uniform-lower-bound",
+      "lean_fragment": "-1 / 8 ≤ abbottSequentialPointerMean A ψ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c721c1b44e96ec030ec1f733fca034619a61257",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the full uniform lower bound via the right-nested anticommutator from Eq. (A42). The cited TrureTuring declaration refutes that bound with three projections on ℂ³ and a unit initial state yielding −1/6.",
+      "credit": "Alastair A. Abbott, Ralph Silva, Julian Wechs, Nicolas Brunner, and Cyril Branciard posed the conjecture in arXiv:1805.09364v3, §4, p. 5, and established the sharp two-projection bound in Eq. (15) and Appendix C. TrureTuring is credited for the general formal refutation in SequentialWeakPointerRefutation.result at the pinned revision.",
+      "motivation": "The two-projection example in Eq. (15) attains a mean pointer product of −1/8. The conjecture asks whether longer sequences of projection measurements can produce a smaller weak-limit mean without post-selection.",
+      "statement": "Let $d,n\\ge 1$ be integers. Let $P_1,\\ldots,P_n$ be orthogonal projections on $\\mathbb C^d$ and let $\\psi\\in\\mathbb C^d$ be a unit vector. In measurement order, define the right-nested anticommutator by\n$$\nT_n=P_n,\\qquad T_j=P_jT_{j+1}+T_{j+1}P_j\\quad (1\\le j<n),\n$$\nso that in the weak-measurement limit without post-selection the mean product of the pointer positions is\n$$\nM_n=2^{-(n-1)}\\operatorname{Re}\\langle\\psi,T_1\\psi\\rangle.\n$$\n\nIs $M_n\\ge -\\tfrac18$ for every such dimension, sequence length, sequence of projections and initial state? For a density matrix $\\rho$, Eq. (A42) gives $2^{-(n-1)}\\operatorname{Tr}(T_1\\rho)$. Linearity in $\\rho$ and decomposition into pure states make the universal bounds for unit vectors and for density matrices equivalent.",
+      "title": "Abbott et al.’s −1/8 conjecture for the mean product of sequential weak-measurement pointer positions"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标以式 (A42) 的右嵌套反对易子表达一致下界。所引 TrureTuring 声明使用 ℂ³ 上的三个投影及一个单位初态，得到 −1/6，从而否证该全称下界。",
+      "credit": "Alastair A. Abbott、Ralph Silva、Julian Wechs、Nicolas Brunner 与 Cyril Branciard 在 arXiv:1805.09364v3 第 4 节第 5 页提出猜想，并在式 (15) 及附录 C 给出可达到的双投影下界。一般猜想的形式化否证归于固定提交中 TrureTuring 的 SequentialWeakPointerRefutation.result。",
+      "motivation": "原文式 (15) 的双投影例子使指针位置乘积的期望值达到 −1/8。猜想问在无后选择的弱测量极限中，更长的投影测量序列能否使该期望值更低。",
+      "statement": "设 $d,n\\ge 1$ 为整数，$P_1,\\ldots,P_n$ 为 $\\mathbb C^d$ 上的正交投影，$\\psi\\in\\mathbb C^d$ 为单位向量。按测量顺序定义右嵌套反对易子\n$$\nT_n=P_n,\\qquad T_j=P_jT_{j+1}+T_{j+1}P_j\\quad (1\\le j<n),\n$$\n则在无后选择的弱测量极限中，指针位置乘积的期望值为\n$$\nM_n=2^{-(n-1)}\\operatorname{Re}\\langle\\psi,T_1\\psi\\rangle.\n$$\n\n对任意这样的维数、序列长度、投影序列和初态，是否都有 $M_n\\ge -\\tfrac18$？对密度矩阵 $\\rho$，式 (A42) 给出 $2^{-(n-1)}\\operatorname{Tr}(T_1\\rho)$。由于此式对 $\\rho$ 线性，且密度矩阵可分解为纯态的凸组合，单位向量上的全称下界与密度矩阵上的全称下界等价。",
+      "title": "Abbott 等人的序列弱测量指针位置乘积期望值 −1/8 下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180000-7663-abbott-2019-sequential-weak-pointer-bound",
+  "review_scope": {
+    "boundary_cases": "The singleton recursion stops at the only projector, so its normalized mean is nonnegative. For two measurements the original conclusion can be attained at equality. Zero and identity projections, repetitions and noncommuting sequences are allowed.",
+    "correspondence": {
+      "conclusion": "The positive proposition is −1/8 ≤ M for every admissible tuple. The known answer is the negation of this proposition, as expressed by the fixed upstream result.",
+      "correspondence": "Lean n = length − 1. A 0 takes the first measurement and the succ map is the tail. Under ρ = ψψ* the trace is the same real expectation. Its linear dependence on ρ gives the equivalence with the universal mixed-state bound.",
+      "definitions": "Use each orthogonal projection as a self-adjoint idempotent matrix, recurse through the given order by anticommutators, and evaluate the resulting operator in the unit state with the reciprocal power-of-two normalization.",
+      "hypotheses": "The setting is a nonempty sequence of projection measurements on an arbitrary finite-dimensional complex system, evaluated at a normalized initial state in the weak limit without post-selection.",
+      "reviewer": "site-review-2koWW8SbIdDLOXydIwQDu00YERtvauyLZXcvk7VGxvc",
+      "scope": "The frozen claim covers arbitrary ranks and sequence lengths. Eq. (15) and Appendix C settle length two in the source version. The five other questions or research directions on p. 6 concern separate propositions.",
+      "source_statement": "ArXiv:1805.09364v3, §4, p. 5, right column after Eq. (26), conjectures that the mean product of pointer positions for a sequence of projection observables never falls below −1/8. Appendix B, Eq. (A42), p. 14, supplies the general expression."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the recursive matrix operator and pointer mean locally. The mathematical correspondence uses Eq. (A42) and trace linearity. Solution.lean imports the separate pinned TrureTuring declaration.",
+    "domains": "Lean uses all natural-number matrix dimensions, complex entries and an ordered function on Fin (n + 1). The unit-vector hypothesis makes the zero-dimensional case vacuous.",
+    "nonvacuity": "In every positive dimension, an identity family and a standard basis vector satisfy the assumptions. The boundary and violating instances also occur with nontrivial projection families.",
+    "preparer": "site-publication-6c721c1b44e96ec030ec1f733fca034619a61257",
+    "reviewer": "site-review-2koWW8SbIdDLOXydIwQDu00YERtvauyLZXcvk7VGxvc",
+    "source_sha256": "c402c0bef1310b98ba8a509ed74383f9ec55cb3117e36d96dd248fd591f82d1c",
+    "target_digest": "02c6ade65baf0f6c236daeb2f08115bd93e973005799257f83a34b3eee8aa20f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alastair A. Abbott",
+      "Ralph Silva",
+      "Julian Wechs",
+      "Nicolas Brunner",
+      "Cyril Branciard"
+    ],
+    "locator": "§4 “More measurements”, printed and PDF p. 5, right column, the paragraph beginning “Interestingly, by numerically minimising” immediately after Eq. (26). The general pointer formula is Appendix B, Eq. (A42), p. 14.",
+    "path": "README.md",
+    "prior_credit": "Abbott, Silva, Wechs, Brunner and Branciard gave a two-projection example attaining −1/8 in §2 and proved the lower bound for two projections in Appendix C. TrureTuring’s fixed declaration SequentialWeakPointerRefutation.result refutes the general conjecture with three orthogonal projections on ℂ³ and a unit state giving −1/6.",
+    "revision": "6c721c1b44e96ec030ec1f733fca034619a61257",
+    "sha256": "c402c0bef1310b98ba8a509ed74383f9ec55cb3117e36d96dd248fd591f82d1c"
+  },
+  "source_digest": "c402c0bef1310b98ba8a509ed74383f9ec55cb3117e36d96dd248fd591f82d1c",
+  "sources": {
+    "README.md": {
+      "sha256": "c402c0bef1310b98ba8a509ed74383f9ec55cb3117e36d96dd248fd591f82d1c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- The right-nested anticommutator of a sequence of `n + 1` observables. -/\ndef abbottSequentialNestedAnti {d : ℕ} :\n    (n : ℕ) → (Fin (n + 1) → Matrix (Fin d) (Fin d) ℂ) → Matrix (Fin d) (Fin d) ℂ\n  | 0, A => A 0\n  | n + 1, A =>\n    A 0 * abbottSequentialNestedAnti n (fun i => A i.succ) +\n      abbottSequentialNestedAnti n (fun i => A i.succ) * A 0\n\n/-- The weak-regime pointer-position product mean without post-selection. -/\nnoncomputable def abbottSequentialPointerMean {d n : ℕ}\n    (A : Fin (n + 1) → Matrix (Fin d) (Fin d) ℂ) (ψ : Fin d → ℂ) : ℝ :=\n  (2 ^ n : ℝ)⁻¹ * (star ψ ⬝ᵥ (abbottSequentialNestedAnti n A *ᵥ ψ)).re\n\n/-- The uniform lower bound conjectured in §4 of arXiv:1805.09364v3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d n : ℕ) (A : Fin (n + 1) → Matrix (Fin d) (Fin d) ℂ), (∀ i, IsStarProjection (A i)) →\n    ∀ ψ : Fin d → ℂ, star ψ ⬝ᵥ ψ = 1 → -1 / 8 ≤ abbottSequentialPointerMean A ψ\n",
+    "state": "preparing",
+    "target_digest": "02c6ade65baf0f6c236daeb2f08115bd93e973005799257f83a34b3eee8aa20f"
+  },
+  "target_id": "proposition"
+}
