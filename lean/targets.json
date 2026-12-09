@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180000-7663-abbott-2019-sequential-weak-pointer-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d,n\\ge 1$ be integers. Let $P_1,\\ldots,P_n$ be orthogonal projections on $\\mathbb C^d$ and let $\\psi\\in\\mathbb C^d$ be a unit vector. In measurement order, define the right-nested anticommutator by\n$$\nT_n=P_n,\\qquad T_j=P_jT_{j+1}+T_{j+1}P_j\\quad (1\\le j<n),\n$$\nso that in the weak-measurement limit without post-selection the mean product of the pointer positions is\n$$\nM_n=2^{-(n-1)}\\operatorname{Re}\\langle\\psi,T_1\\psi\\rangle.\n$$\n\nIs $M_n\\ge -\\tfrac18$ for every such dimension, sequence length, sequence of projections and initial state? For a density matrix $\\rho$, Eq. (A42) gives $2^{-(n-1)}\\operatorname{Tr}(T_1\\rho)$. Linearity in $\\rho$ and decomposition into pure states make the universal bounds for unit vectors and for density matrices equivalent.",
+          "title": "Abbott et al.’s −1/8 conjecture for the mean product of sequential weak-measurement pointer positions",
+          "value": "The bound $-1/8$ is sharp for two projections. The conjecture asks whether that same bound controls the mean product of pointer positions for every longer sequence."
+        },
+        "zh": {
+          "statement": "设 $d,n\\ge 1$ 为整数，$P_1,\\ldots,P_n$ 为 $\\mathbb C^d$ 上的正交投影，$\\psi\\in\\mathbb C^d$ 为单位向量。按测量顺序定义右嵌套反对易子\n$$\nT_n=P_n,\\qquad T_j=P_jT_{j+1}+T_{j+1}P_j\\quad (1\\le j<n),\n$$\n则在无后选择的弱测量极限中，指针位置乘积的期望值为\n$$\nM_n=2^{-(n-1)}\\operatorname{Re}\\langle\\psi,T_1\\psi\\rangle.\n$$\n\n对任意这样的维数、序列长度、投影序列和初态，是否都有 $M_n\\ge -\\tfrac18$？对密度矩阵 $\\rho$，式 (A42) 给出 $2^{-(n-1)}\\operatorname{Tr}(T_1\\rho)$。由于此式对 $\\rho$ 线性，且密度矩阵可分解为纯态的凸组合，单位向量上的全称下界与密度矩阵上的全称下界等价。",
+          "title": "Abbott 等人的序列弱测量指针位置乘积期望值 −1/8 下界猜想",
+          "value": "两个投影时，$-1/8$ 是可达到的下界。这一猜想问同一下界是否也适用于更长序列的指针位置乘积期望值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alastair A. Abbott",
+          "Ralph Silva",
+          "Julian Wechs",
+          "Nicolas Brunner",
+          "Cyril Branciard"
+        ],
+        "locator": "§4 “More measurements”, printed and PDF p. 5, right column, the paragraph beginning “Interestingly, by numerically minimising” immediately after Eq. (26). The general pointer formula is Appendix B, Eq. (A42), p. 14.",
+        "path": "README.md",
+        "prior_credit": "Abbott, Silva, Wechs, Brunner and Branciard gave a two-projection example attaining −1/8 in §2 and proved the lower bound for two projections in Appendix C. TrureTuring’s fixed declaration SequentialWeakPointerRefutation.result refutes the general conjecture with three orthogonal projections on ℂ³ and a unit state giving −1/6.",
+        "revision": "6c721c1b44e96ec030ec1f733fca034619a61257",
+        "sha256": "c402c0bef1310b98ba8a509ed74383f9ec55cb3117e36d96dd248fd591f82d1c"
+      },
+      "state": "preparing",
+      "target_digest": "02c6ade65baf0f6c236daeb2f08115bd93e973005799257f83a34b3eee8aa20f"
+    }
+  }
 }
