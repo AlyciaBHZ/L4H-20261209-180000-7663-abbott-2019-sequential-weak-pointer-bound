@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean n = 0 represents a single measurement, while d = 0 makes the state normalization impossible because the empty dot product is zero.",
+      "clause": "finite-dimension-and-sequence",
+      "conclusion": "The same lower bound must hold uniformly for each admissible dimension and measurement family, with no upper cap on their length.",
+      "definitions": "The space ℂ^d is represented by Fin d → ℂ, so its endomorphisms are square complex matrices indexed by Fin d. Fin (n + 1) gives the indices of the measurements.",
+      "dependencies": "Appendix B, Eq. (A42), gives the n-measurement expression in measurement order. The p. 5 conjecture extends the numerical observation for up to five measurements to all lengths.",
+      "hypotheses": "The dimension is effectively positive because the target requires a unit vector. The length is positive by construction, and each index must satisfy IsStarProjection.",
+      "nonvacuity": "For any positive dimension, a standard basis vector is a unit state. Choosing every matrix to be the identity gives an admissible family at each positive length.",
+      "quantifiers": "The two natural-number binders cover every finite dimension and every nonempty length, with the paper’s length equal to Lean n + 1. The function A quantifies over all ordered families.",
+      "scope_and_credit": "The paper identifies no dimension or rank restriction for this bound. Arbitrary finite dimension is the archived reading, and the five paper authors receive credit for the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank-zero projector and the identity are admitted. The one-dimensional case permits either choice independently at each index.",
+      "clause": "projection-hypothesis",
+      "conclusion": "The bound applies to arbitrary projection observables under this pointwise condition, including noncommuting families.",
+      "definitions": "A star projection is a self-adjoint idempotent. In the complex matrix model the star is the conjugate transpose, giving exactly P_j² = P_j = P_j*.",
+      "dependencies": "Page 4 and Appendix C identify the projector eigenvalues as 0 and 1. The local ±1 parenthetical on p. 5 conflicts with those passages and with the rank-one examples.",
+      "hypotheses": "Each observable is a projector with eigenvalues drawn from 0 and 1. The definition places no pairwise orthogonality or commutation condition on the family.",
+      "nonvacuity": "The identity matrix satisfies both star-projection equations in every dimension, and pairing it with a basis vector satisfies the full assumptions for positive dimension.",
+      "quantifiers": "The condition applies separately to each index of the sequence. It permits repeated projections and permits projectors with different ranks.",
+      "scope_and_credit": "Equation (15) and Appendix C establish sharpness at two projections. Their definition of projection observable supports the arbitrary-rank interpretation used in the frozen conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no normalized vectors in dimension zero. In dimension one a scalar of modulus one is an admissible pure state.",
+      "clause": "unit-initial-state",
+      "conclusion": "The lower bound must hold for every such pure state. The affine mixture argument in the manuscript transfers it to every finite-dimensional density matrix.",
+      "definitions": "The componentwise complex conjugate star ψ dotted with ψ is its squared norm, equal to the source inner product of ψ with itself.",
+      "dependencies": "Eq. (A42) is linear in the input density matrix. A unit vector gives the rank-one density matrix ψψ*, and finite-dimensional density matrices are convex mixtures of these.",
+      "hypotheses": "The dot product equals the complex number one. This encodes a normalized pure initial state for the no-post-selection experiment.",
+      "nonvacuity": "For d ≥ 1 a coordinate vector has dot product one, and the published two-projection example also uses a normalized pure state.",
+      "quantifiers": "For every dimension and sequence satisfying the projection hypotheses, the target quantifies over every unit vector in that space.",
+      "scope_and_credit": "The pure-state formulation expresses the same uniform bound as the paper’s trace formula. Appendix C explicitly uses the mixture argument for the two-projection result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one Lean returns A 0 directly. At length two it returns the sum of the two product orders, which produces the usual symmetric pointer expression.",
+      "clause": "ordered-anticommutator",
+      "conclusion": "The returned matrix is T₁, the right-nested anticommutator inside the trace in Eq. (A42). It retains the order of the given sequence.",
+      "definitions": "The expression A 0 multiplies the recursively computed tail on both sides and the two products are added. The tail map i ↦ A i.succ preserves measurement order.",
+      "dependencies": "Appendix B, Eq. (A42), explicitly nests the anticommutators from the first observable to the last. Lean uses the ordinary matrix sum and product for these operations.",
+      "hypotheses": "The recursion is defined for square matrices. With projection observables each leaf is self-adjoint, and taking the anticommutator preserves self-adjointness at every step.",
+      "nonvacuity": "The base and recursive branches are defined on every nonempty finite sequence. For an identity family they return the identity multiplied by one factor of two per recursion step.",
+      "quantifiers": "The recursive equations cover all nonempty lengths, using the single final observable as the base case and one ordered anticommutator for each preceding observable.",
+      "scope_and_credit": "The recursion formalizes the paper’s measurement-order prescription for the pointer mean. The universal lower bound concerns this observable expression from Eq. (A42).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one measurement the normalization is one, and for two it is one half. The last measurement may be arbitrarily strong in the physical regime described immediately before Eq. (A42).",
+      "clause": "normalized-pointer-mean",
+      "conclusion": "For ρ = ψψ* the trace Tr(T₁ρ) equals ⟨ψ,T₁ψ⟩. As T₁ and ρ are self-adjoint the trace is real, so the Lean real part preserves the source value.",
+      "definitions": "The reciprocal real power of two equals the paper’s 2^(−(length−1)). The matrix-vector product followed by the conjugate dot product gives ⟨ψ,T₁ψ⟩, and .re takes its real part.",
+      "dependencies": "The normalization and order come directly from Eq. (A42). Finite spectral decomposition and trace linearity give the same universal bound for mixtures and their pure components.",
+      "hypotheses": "The manuscript uses the weak-limit mean with no post-selection. In Eq. (A42) the post-selection effect is the identity and every measured pointer observable is a position.",
+      "nonvacuity": "At length one the identity and a unit state give mean one. The two-projector example in Eq. (15) yields −1/8 in the weak limit.",
+      "quantifiers": "The real-valued mean is defined for every sequence of length Lean n + 1 and every state vector, with the lower-bound theorem quantifying over the admissible inputs.",
+      "scope_and_credit": "The frozen quantity is the weak-limit mean of the product of positions. Page 5 and Eq. (26) distinguish this quantity from a single ordered sequential weak value for lengths above two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one a projection expectation is nonnegative. At length two the example and Appendix C give the sharp bound. The cited three-projection case violates it.",
+      "clause": "uniform-lower-bound",
+      "conclusion": "The frozen positive proposition asserts that the mean is at least −1/8 and allows equality. The known answer proves its negation, which is the disproof obligation for a submission.",
+      "definitions": "The constant is the real number −1/8, with Lean’s division inferred in ℝ from the real-valued pointer mean. The right-hand side is the normalized mean from Eq. (A42).",
+      "dependencies": "The conjecture is on p. 5 after Eq. (26), and Appendix B provides its quantity. Appendix C proves only the two-projection bound. The fixed result theorem has type ¬ claim.",
+      "hypotheses": "The statement uses precisely the admissible projection family, the unit state, and the weak-limit position expression with the identity post-selection effect.",
+      "nonvacuity": "Admissible tuples occur in all positive dimensions and lengths. The cited refutation checks both hypotheses at dimension three and length three before using the value −1/6.",
+      "quantifiers": "The conclusion holds under universal binders for dimension, sequence length, ordered measurement family, and normalized initial state, with the pointwise projection hypothesis.",
+      "scope_and_credit": "The five authors posed the full bound and proved the sharp two-projection case in this version. TrureTuring’s fixed theorem refutes the general bound by a three-projection instance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3366555c6633c4cc910548be04fb312c0d1ab719b762b8bf9801a5810e5c981",
+  "repository": "lean4human/L4H-20261209-180000-7663-abbott-2019-sequential-weak-pointer-bound",
+  "reviewer_operation": "site-review-2koWW8SbIdDLOXydIwQDu00YERtvauyLZXcvk7VGxvc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the conjecture paragraph after Eq. (26), the weak-limit formula in Appendix B Eq. (A42), the two-projection example and Appendix C, and the complete mathematical part of the frozen README against Target.lean. The clauses cover the finite-dimensional complex domain, arbitrary nonempty ordered sequence, individual projection conditions, unit initial state, exact recursion and normalization, and the universal inclusive lower bound. Finite-dimensional spectral decomposition justifies the equivalent density-matrix reading. The frozen proposition selects the paper’s pointer-product conjecture, and the cited disproof explicitly negates that proposition.",
+  "source_digest": "c402c0bef1310b98ba8a509ed74383f9ec55cb3117e36d96dd248fd591f82d1c",
+  "target_id": "proposition"
+}
